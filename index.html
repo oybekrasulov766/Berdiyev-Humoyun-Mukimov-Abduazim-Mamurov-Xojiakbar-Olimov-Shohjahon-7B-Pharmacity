@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PharmaTerminal — Справочник Лекарств и Витаминов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <!-- Верхняя панель настроек -->
+    <div class="top-settings">
+        <div class="theme-switch-container">
+            <span class="theme-icon">🌙</span>
+            <label class="switch">
+                <input type="checkbox" id="themeToggle">
+                <span class="slider round"></span>
+            </label>
+            <span class="theme-icon">☀️</span>
+        </div>
+
+        <div class="lang-selector">
+            <select id="langSelect">
+                <option value="ru">Русский 🇷🇺</option>
+                <option value="en">English 🇬🇧</option>
+                <option value="uz">O'zbekcha 🇺🇿</option>
+            </select>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-logo" id="mainTitle">🧬 PHARMA<span>TERMINAL</span></div>
+        <p class="subtitle" id="mainSubtitle">Интеллектуальная база данных лекарственных средств</p>
+        
+        <div class="control-panel">
+            <input type="text" id="searchBar" placeholder="🔍 Введите название или симптом...">
+            <div class="stats"><span id="statsText">Загружено препаратов</span>: <span id="pillCount">0</span></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Секция Лекарств -->
+        <h2 class="section-title" id="pillsSectionTitle">💊 Лекарственные Препараты</h2>
+        <div class="pill-grid" id="pillGrid"></div>
+
+        <!-- Секция Витаминов (Добавлено!) -->
+        <h2 class="section-title vitamin-title" id="vitaminsSectionTitle">🍊 Витамины и Минералы</h2>
+        <div class="pill-grid" id="vitaminGrid"></div>
+    </main>
+
+    <!-- Модальное окно терминала -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="scanner-line"></div>
+            <h2 id="modalTitle">Название</h2>
+            <div class="modal-divider"></div>
+            
+            <p id="modalDescription">Описание...</p>
+            
+            <!-- Время приема в модальном окне -->
+            <div class="modal-timing-box">
+                <span class="clock-icon">⏰</span>
+                <span id="modalTiming">Время приема...</span>
+            </div>
+            
+            <div class="audio-container">
+                <div class="audio-wave">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <p class="audio-status" id="audioStatusText">🎤 ИИ-Ассистент читает рецепт...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
